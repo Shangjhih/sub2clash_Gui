@@ -576,7 +576,7 @@ def make_unique_names(proxies: list[dict[str, Any]]) -> list[str]:
 
 
 APP_TITLE = "Sub2clash v1.2.7"
-BUILTIN_TEMPLATE_NAME = "clash_rules.yaml"
+BUILTIN_TEMPLATE_NAME = "clash-template.yaml"
 
 
 def bundled_resource_path(filename: str) -> Path:
