@@ -273,6 +273,8 @@ def add_tls_fields(proxy: dict[str, Any], params: dict[str, str], default_tls: b
             reality_opts["public-key"] = params["pbk"]
         if params.get("sid"):
             reality_opts["short-id"] = params["sid"]
+        if params.get("spx"):
+            reality_opts["spider-x"] = unquote(params["spx"])
         if reality_opts:
             proxy["reality-opts"] = reality_opts
 

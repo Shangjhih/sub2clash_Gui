@@ -78,6 +78,7 @@ dns:
   nameserver:
     - https://dns.alidns.com/dns-query
     - https://doh.pub/dns-query
+    - udp://223.5.5.5
   # proxy-server-nameserver用来解析节点中配置文件的域名
   proxy-server-nameserver:
      - 1.1.1.1
@@ -92,7 +93,7 @@ dns:
   fallback:
     - https://cloudflare-dns.com/dns-query
     - https://dns.google/dns-query
-    - https://dns.quad9.net/dns-query
+    - udp://1.1.1.1
   # 判断解析后的IP是否在海外，在海外的IP使用fallback的解析结果，国内的用nameserver解析结果
   fallback-filter:
   geoip: true
@@ -113,18 +114,18 @@ proxy-groups:
     type: select
     include-all: true
     proxies:
-      - DIRECT  # 导入节点后务必选择真实节点；稳定后可删除 DIRECT。
-  - name: "自动选择"
-    type: fallback
-    include-all: true
-    proxies:
-  - name: "速度最优"
-    type: url-test
-    interval: 600
-    expected-status: 204
-    lazy: true
-    include-all: true
-    proxies:
+      # - DIRECT  # 导入节点后务必选择真实节点；稳定后可删除 DIRECT。
+  # - name: "自动选择"
+  #   type: fallback
+  #   include-all: true
+  #   proxies:
+  # - name: "速度最优"
+  #   type: url-test
+  #   interval: 600
+  #   expected-status: 204
+  #   lazy: true
+  #   include-all: true
+  #   proxies:
     
 rule-providers:
   google:
